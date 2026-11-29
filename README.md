@@ -61,19 +61,21 @@ The annotations were converted into YOLO format for model training.
 8. Video detection.
 9. Real-time webcam detection.
 
-## Model Training
+### Model Configuration
 
-The project uses the YOLOv8 Nano architecture with pretrained weights.
+The project uses the YOLOv8 Nano (YOLOv8n) architecture with pretrained weights for transfer learning.
 
 | Parameter | Configuration |
 |---|---|
 | Model | YOLOv8n |
-| Image size | 640 |
-| Epochs | [Enter actual epochs] |
-| Batch size | [Enter actual batch size] |
+| Image size | 640 × 640 |
+| Configured epochs | 30 |
+| Batch size | 16 |
 | Confidence threshold | 0.25 |
-| Classes | 3 |
+| Number of classes | 3 (`helmet`, `head`, `person`) |
+| Pretrained weights | Enabled |
 
+**Note:** The training configuration specified 30 epochs.
 ## Model Evaluation
 
 The trained model is evaluated using:
