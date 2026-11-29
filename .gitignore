@@ -1,0 +1,25 @@
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Kaggle credentials and secrets
+kaggle.json
+.env
+
+# Dataset
+datasets/
+dataset/
+hard_hat_original/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
