@@ -1,84 +1,79 @@
 # Hard Hat Detection Using YOLOv8
 
-## Project Overview
+An object detection project built using **YOLOv8** to identify helmets, heads, and people in construction environments.
 
-This project implements an object detection system using **YOLOv8** to identify safety-related objects in construction environments.
-
-The model detects three classes:
-
-- **Helmet:** Detects safety helmets worn by workers.
-- **Head:** Detects human heads.
-- **Person:** Detects people in the scene.
-
-The project demonstrates how computer vision can support safety monitoring in construction and industrial environments.
+The project explores how Computer Vision and deep learning can be applied to construction safety monitoring through object detection, model evaluation, and real-time video processing.
 
 ## Project Objectives
 
-- Train a YOLOv8 object detection model.
-- Prepare and convert Pascal VOC annotations into YOLO format.
-- Evaluate the trained model using object detection metrics.
+- Train a YOLOv8 object detection model using pretrained weights.
+- Convert Pascal VOC XML annotations into YOLO format.
+- Prepare training, validation, and testing datasets.
+- Evaluate model performance using object detection metrics.
 - Perform predictions on unseen images.
-- Detect objects in uploaded videos.
+- Process videos with bounding-box annotations.
 - Implement real-time webcam detection using OpenCV.
 
 ## Dataset
 
 **Source:** [Hard Hat Detection Dataset – Kaggle](https://www.kaggle.com/datasets/andrewmvd/hard-hat-detection)
 
-The dataset contains images of construction workers with Pascal VOC XML annotations.
+The dataset contains construction-related images with Pascal VOC XML annotations.
 
-The original object classes are:
+The model detects three object classes:
 
-- helmet
-- head
-- person
+- **Helmet:** Safety helmets worn by workers.
+- **Head:** Human heads.
+- **Person:** People in construction environments.
 
-The annotations were converted into YOLO format for model training.
+The original annotations were converted from Pascal VOC XML format into YOLO format to prepare the dataset for training.
 
 ## Technologies and Libraries
 
-- Python
-- YOLOv8
-- Ultralytics
-- PyTorch
-- OpenCV
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Google Colab
-- Visual Studio Code
+- **Programming:** Python
+- **Object Detection:** YOLOv8, Ultralytics
+- **Deep Learning:** PyTorch
+- **Computer Vision:** OpenCV
+- **Data Processing:** NumPy, Pandas
+- **Visualization:** Matplotlib
+- **Development:** Google Colab, Visual Studio Code
 
 ## Project Workflow
 
-1. Dataset acquisition and exploration.
-2. Image and annotation inspection.
-3. Pascal VOC to YOLO annotation conversion.
-4. Dataset splitting into training, validation, and testing sets.
-5. YOLOv8 model training.
-6. Model evaluation.
-7. Image prediction.
-8. Video detection.
-9. Real-time webcam detection.
+### 1. Dataset Preparation
 
-### Model Configuration
+- Download and inspect the dataset.
+- Explore images and annotations.
+- Validate bounding-box annotations.
+- Convert Pascal VOC XML annotations into YOLO format.
+- Split the dataset into training, validation, and testing sets.
+
+### 2. Model Training
 
 The project uses the YOLOv8 Nano (YOLOv8n) architecture with pretrained weights for transfer learning.
 
-| Parameter | Configuration |
+**Model Configuration**
+
+| Parameter | Value |
 |---|---|
-| Model | YOLOv8n |
-| Image size | 640 × 640 |
-| Configured epochs | 30 |
-| Batch size | 16 |
-| Confidence threshold | 0.25 |
-| Number of classes | 3 (`helmet`, `head`, `person`) |
-| Pretrained weights | Enabled |
+| Architecture | YOLOv8n |
+| Image Size | 640 × 640 |
+| Epochs | 30 |
+| Batch Size | 16 |
+| Confidence Threshold | 0.25 |
+| Classes | 3 |
+| Pretrained Weights | Yes |
 
-**Note:** The training configuration specified 30 epochs.
-## Model Evaluation
+Training was performed using Google Colab.
 
-The trained model is evaluated using:
+### 3. Model Evaluation
+
+The model was evaluated on a separate test dataset containing:
+
+- **500 test images**
+- **2,566 object instances**
+
+Evaluation metrics include:
 
 - Precision
 - Recall
@@ -88,8 +83,6 @@ The trained model is evaluated using:
 
 ### Test Results
 
-The model was evaluated on 500 test images containing 2,566 object instances.
-
 | Metric | Result |
 |---|---:|
 | Precision | 92.92% |
@@ -97,18 +90,33 @@ The model was evaluated on 500 test images containing 2,566 object instances.
 | mAP@50 | 61.65% |
 | mAP@50-95 | 40.39% |
 
-## Detection Demonstrations
+These results represent the overall model performance across the three detection classes.
 
-The trained model supports three detection modes:
+**Performance Analysis:**
 
-### 1. Image Detection
-Detects helmets, heads, and people in individual images or multiple images.
+The model demonstrates stronger detection performance for helmets and heads than for people. The person class remains a significant limitation and requires further improvement.
 
-### 2. Video Detection
-Processes uploaded videos frame by frame and generates an annotated video with bounding boxes and class labels.
+### 4. Detection Demonstrations
 
-### 3. Real-Time Webcam Detection
-Uses OpenCV to capture live webcam frames and display YOLO predictions in real time.
+The trained model supports three detection modes.
+
+**Image Detection**
+
+- Detect objects in individual images.
+- Display predicted classes and bounding boxes.
+- Support predictions on unseen images.
+
+**Video Detection**
+
+- Process uploaded videos frame by frame.
+- Detect objects throughout the video.
+- Generate annotated video output with bounding boxes and class labels.
+
+**Real-Time Webcam Detection**
+
+- Capture live video using OpenCV.
+- Run YOLOv8 predictions on webcam frames.
+- Display detected objects and confidence scores in real time.
 
 ## Project Structure
 
@@ -123,36 +131,45 @@ Hard_Hat_Detection/
 └── .gitignore
 ```
 
-## How to Run the Project
+## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Engineer-ZainabTaleb/Hard-Hat-Detection-YOLOv8.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd Hard-Hat-Detection-YOLOv8
 ```
 
-### 2. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the environment (Windows)
+### 4. Activate the Environment
+
+Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run webcam detection
+### 6. Run Webcam Detection
 
-Make sure `best.pt` is in the project folder, then run:
+Make sure `best.pt` is available in the project directory.
+
+Run:
 
 ```bash
 python webcam_detection.py
@@ -160,18 +177,28 @@ python webcam_detection.py
 
 Press **Q** to stop webcam detection.
 
+**Note:** The training notebook requires the dataset and its configuration files. The trained weights are provided separately for inference.
+
 ## Limitations
 
-- The model detects the dataset's original classes and does not directly classify workers as compliant or non-compliant.
-- Detecting a head does not necessarily mean that a worker is not wearing a helmet.
-- Detection performance depends on image quality, lighting, camera angle, and object visibility.
-- The model requires further testing in real construction environments before practical safety deployment.
+- The model detects the original dataset classes but does not directly classify workers as compliant or non-compliant.
+- Detecting a head does not necessarily indicate whether a worker is wearing a helmet.
+- The person class has significantly weaker detection performance than the other classes.
+- Detection accuracy depends on image quality, lighting, camera angles, and object visibility.
+- Further testing is required before considering deployment in real construction environments.
 
 ## Future Improvements
 
-- Improve detection accuracy with additional training data.
-- Explore more robust detection architectures.
+- Improve person detection through additional data and training experiments.
+- Investigate class imbalance and missed detections.
+- Experiment with different YOLO architectures and training configurations.
 - Develop a dedicated helmet compliance classification system.
 - Integrate real-time safety alerts.
+- Evaluate the model on additional construction-site datasets.
 
+## Author
 
+**Zainab Taleb**
+
+- [GitHub](https://github.com/Engineer-ZainabTaleb)
+- [LinkedIn](https://linkedin.com/in/zainab-taleb22/)
